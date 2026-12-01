@@ -1,10 +1,13 @@
 // ==UserScript==
 // @name         Global CSS
-// @version      0.1.0
+// @version      0.1.2
 // @description  Adds global css
 // @namespace    https://github.com/KlingonDragon/user.js
 // @author       KlingonDragon
+// @match        http://*
 // @match        https://*
+// @match        https://*.*
+// @match        https://*/*
 // @require      https://cdn.jsdelivr.net/gh/klingondragon/simple-dom/index.min.js
 // @run-at       document-start
 // ==/UserScript==
@@ -15,19 +18,7 @@
 const { _css } = simpleDOM;
 //#endregion
 _css(`
-:root {
-    color-scheme: light dark!important;
-}
-*, *::before, *::after {
-    animation-duration: 0.01ms!important;
-    animation-iteration-count: 1!important;
-    transition-duration: 0.01ms!important;
-    scroll-behaviour: auto!important;
-    text-transform: none;
-    letter-spacing: normal;
-}
 a {
-    color: inherit;
     &:not(:focus-visible) {
         &:link {
             text-decoration-color: #0000FF80!important;
@@ -37,7 +28,12 @@ a {
             text-decoration-color: #FF00FF80!important;
             outline-color: #FF00FF80!important;
         }
+        &:hover {
+            text-decoration-color: #FF000080!important;
+            outline-color: #FF000080!important;
+        }
         &:not(:has(*)) {
+            color: inherit!important;
             text-decoration-line: underline!important;
             text-decoration-thickness: 2px!important;
         }
@@ -47,6 +43,10 @@ a {
             outline-offset: 1px!important
         }
     }
+}
+button {
+    outline: 2px solid #FFFF0080!important;
+    outline-offset: 1px!important
 }
 :focus-visible {
     outline: 2px solid #FF000080!important;
